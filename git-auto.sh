@@ -1,5 +1,18 @@
 #!/bin/bash
 
+init_cz(){
+  if ! command -v cz &> /dev/null; then
+    echo "Commitizen not found. Installing..."
+    npm install -g commitizen cz-conventional-changelog
+  fi
+
+  if [ ! -f ".czrc" ]; then
+    echo '{ "path": "cz-conventional-changelog" }' > .czrc
+    echo '.czrc' >> .gitignore
+    echo ".czrc created successfully!"
+  fi
+}
+
 new_branch(){
   read -rp "What is your new branch name? (feature/issue-x): " branch_name
 
@@ -13,6 +26,8 @@ new_branch(){
 }
 
 push(){
+  init_cz
+
   if [ -z "$branch_name" ]; then
     branch_name=$(git branch --show-current)
   fi
