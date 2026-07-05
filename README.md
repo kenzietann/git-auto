@@ -4,17 +4,13 @@ A personal CLI tool that automates repetitive GitHub workflows — so you spend 
 
 ## ⚠️ Security Notice
 
-This script requires `sudo` to copy itself to `/usr/local/bin` and installs npm packages globally on first run. Before executing any script with elevated privileges, always read the source code first.
-
-This tool is intended for personal use and sharing with trusted individuals. If you did not get this directly from [@kenzietann](https://github.com/kenzietann/git-auto), verify the source before running it.
+This script requires elevated privileges to install and interacts with your GitHub account via GitHub CLI. Always read the source code before running any script from the internet. If you did not get this directly from [@kenzietann](https://github.com/kenzietann/git-auto), verify the source before running it.
 
 ## What it does
 
 Instead of running `git checkout -b`, `git add`, `git commit`, `git push`, `gh pr create` one by one every time, `gitauto` wraps them into simple commands you can chain together.
 
-## Installation
-
-### Prerequisites
+## Prerequisites
 
 Make sure the following are installed before continuing:
 
@@ -23,9 +19,9 @@ Make sure the following are installed before continuing:
 - [Node.js](https://nodejs.org/) — required for Commitizen
 - Commitizen — installed automatically on first `gitauto push`, or manually with `npm install -g commitizen cz-conventional-changelog`
 
-### Install gitauto
+## Installation
 
-Clone the repository and copy the script to your PATH:
+### Mac / Linux
 
 ```bash
 git clone https://github.com/kenzietann/git-auto.git
@@ -39,6 +35,49 @@ Verify it works:
 ```bash
 gitauto -h
 ```
+
+### Windows (PowerShell)
+
+```powershell
+git clone https://github.com/kenzietann/git-auto.git
+cd git-auto
+New-Item -ItemType Directory -Path "$HOME\scripts" -Force
+Copy-Item git-auto.ps1 "$HOME\scripts\git-auto.ps1"
+```
+
+Then add the alias to your PowerShell profile so you can run `gitauto` from anywhere:
+
+```powershell
+notepad $PROFILE
+```
+
+Add this line and save:
+
+```powershell
+Set-Alias gitauto "$HOME\scripts\git-auto.ps1"
+```
+
+Restart PowerShell, then verify:
+
+```powershell
+gitauto -h
+```
+
+### Windows (CMD)
+
+```cmd
+git clone https://github.com/kenzietann/git-auto.git
+cd git-auto
+copy git-auto.cmd C:\Windows\System32\gitauto.cmd
+```
+
+Verify it works:
+
+```cmd
+gitauto -h
+```
+
+> **Note:** Copying to `C:\Windows\System32` requires administrator privileges. Right-click Command Prompt and select "Run as administrator" first.
 
 ## Usage
 
@@ -60,11 +99,12 @@ gitauto <command> [command2] [command3] ...
 ## Examples
 
 ```bash
-gitauto branch          # create a new branch
-gitauto push            # commit and push
-gitauto pr              # open a PR
-gitauto pr review merge # chain multiple commands
-gitauto -h              # show help
+gitauto branch
+gitauto push
+gitauto pr
+gitauto pr review merge
+gitauto branch push pr
+gitauto -h
 ```
 
 ## Dependencies
