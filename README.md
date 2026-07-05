@@ -36,39 +36,12 @@ Verify it works:
 gitauto -h
 ```
 
-### Windows (PowerShell)
-
-```powershell
-git clone https://github.com/kenzietann/git-auto.git
-cd git-auto
-New-Item -ItemType Directory -Path "$HOME\scripts" -Force
-Copy-Item git-auto.ps1 "$HOME\scripts\git-auto.ps1"
-```
-
-Then add the alias to your PowerShell profile so you can run `gitauto` from anywhere:
-
-```powershell
-notepad $PROFILE
-```
-
-Add this line and save:
-
-```powershell
-Set-Alias gitauto "$HOME\scripts\git-auto.ps1"
-```
-
-Restart PowerShell, then verify:
-
-```powershell
-gitauto -h
-```
-
-### Windows (CMD)
+### Windows
 
 ```cmd
 git clone https://github.com/kenzietann/git-auto.git
 cd git-auto
-copy git-auto.cmd C:\Windows\System32\gitauto.cmd
+copy git-auto.cmd %LOCALAPPDATA%\Microsoft\WindowsApps\gitauto.cmd
 ```
 
 Verify it works:
@@ -76,8 +49,6 @@ Verify it works:
 ```cmd
 gitauto -h
 ```
-
-> **Note:** Copying to `C:\Windows\System32` requires administrator privileges. Right-click Command Prompt and select "Run as administrator" first.
 
 ## Usage
 
