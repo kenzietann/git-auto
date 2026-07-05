@@ -2,6 +2,12 @@
 
 A personal CLI tool that automates repetitive GitHub workflows — so you spend less time typing git commands and more time actually building things.
 
+## ⚠️ Security Notice
+
+This script requires `sudo` to copy itself to `/usr/local/bin` and installs npm packages globally on first run. Before executing any script with elevated privileges, always read the source code first.
+
+This tool is intended for personal use and sharing with trusted individuals. If you did not get this directly from [@kenzietann](https://github.com/kenzietann/git-auto), verify the source before running it.
+
 ## What it does
 
 Instead of running `git checkout -b`, `git add`, `git commit`, `git push`, `gh pr create` one by one every time, `gitauto` wraps them into simple commands you can chain together.
