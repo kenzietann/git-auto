@@ -8,11 +8,30 @@ Instead of running `git checkout -b`, `git add`, `git commit`, `git push`, `gh p
 
 ## Installation
 
-Make sure you have [GitHub CLI](https://cli.github.com/) and [Commitizen](https://commitizen-tools.github.io/commitizen/) installed, then:
+### Prerequisites
+
+Make sure the following are installed before continuing:
+
+- [Git](https://git-scm.com/downloads)
+- [GitHub CLI](https://cli.github.com/) — run `gh auth login` after installing
+- [Node.js](https://nodejs.org/) — required for Commitizen
+- Commitizen — installed automatically on first `gitauto push`, or manually with `npm install -g commitizen cz-conventional-changelog`
+
+### Install gitauto
+
+Clone the repository and copy the script to your PATH:
 
 ```bash
+git clone https://github.com/kenzietann/git-auto.git
+cd git-auto
 sudo cp git-auto.sh /usr/local/bin/gitauto
 sudo chmod +x /usr/local/bin/gitauto
+```
+
+Verify it works:
+
+```bash
+gitauto -h
 ```
 
 ## Usage
