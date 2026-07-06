@@ -143,3 +143,34 @@ gitauto -h
 | `review` | プルリクエストをレビュー |
 | `merge` | プルリクエストをmainにマージ |
 | `new` | 新しいGitHubリポジトリを作成 |
+
+## プロンプトの翻訳
+
+スクリプト実行中に表示されるプロンプトの日本語訳です。
+
+### branch
+- `What is your new branch name? (feature/issue-x)` — 新しいブランチ名を入力してください（例：feature/issue-1）
+
+### push
+- `Are you going to stage all files? (Y/n)` — 全てのファイルをステージしますか？
+- `Enter your file names (space separated)` — ファイル名をスペース区切りで入力してください
+
+### pr
+- `Enter your Pull Request title` — プルリクエストのタイトルを入力してください
+- `Enter your description of changes for this PR` — 変更内容の説明を入力してください
+
+### review
+- `Enter the Pull Request number that you want to review` — レビューするプルリクエスト番号を入力してください
+- `What is your review? (approve/request-changes/comment (default))` — レビュー内容を選択してください
+- `Enter your message/comment` — コメントを入力してください
+
+### merge
+- `Enter your merge method (merge (default)/squash/rebase)` — マージ方法を選択してください
+- `Merged successfully! Do you want to delete the branch? (Y/n)` — マージ完了！ブランチを削除しますか？
+
+### new
+- `Repository name` — リポジトリ名を入力してください
+- `Visibility (public/private)` — 公開設定を選択してください
+- `Short description` — 簡単な説明を入力してください
+- `Do you have an existing project? (Y/n)` — 既存のプロジェクトがありますか？
+- `Enter your initial commit message (empty for 'Initial Commit')` — 最初のコミットメッセージを入力してください（空白の場合は「Initial Commit」）
