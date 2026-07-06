@@ -86,3 +86,60 @@ gitauto -h
 ## Author
 
 Made by [@kenzietann](https://github.com/kenzietann)
+
+## 日本語
+
+## ⚠️ セキュリティに関する注意
+
+このスクリプトはGitHub CLIを通じてあなたのGitHubアカウントにアクセスします。インターネット上のスクリプトを実行する前に、必ずソースコードを確認してください。[@kenzietann](https://github.com/kenzietann/git-auto) から直接入手したものでない場合は、実行前にソースを確認してください。
+
+### 必要なツール
+
+以下のツールを先にインストールしてください：
+
+- [Git](https://git-scm.com/downloads)
+- [GitHub CLI](https://cli.github.com/) — インストール後に `gh auth login` を実行
+- [Node.js](https://nodejs.org/) — Commitizen に必要
+- Commitizen — 初回 `gitauto push` 時に自動インストール、または手動で `npm install -g commitizen cz-conventional-changelog`
+
+### インストール方法
+
+#### Mac / Linux
+
+```bash
+git clone https://github.com/kenzietann/git-auto.git
+cd git-auto
+sudo cp git-auto.sh /usr/local/bin/gitauto
+sudo chmod +x /usr/local/bin/gitauto
+```
+
+動作確認：
+
+```bash
+gitauto -h
+```
+
+#### Windows
+
+```cmd
+git clone https://github.com/kenzietann/git-auto.git
+cd git-auto
+copy git-auto.cmd %LOCALAPPDATA%\Microsoft\WindowsApps\gitauto.cmd
+```
+
+動作確認：
+
+```cmd
+gitauto -h
+```
+
+### コマンド一覧
+
+| コマンド | 説明 |
+|---------|------|
+| `branch` | 新しいブランチを作成してチェックアウト |
+| `push` | ファイルをステージ、コミット、プッシュ |
+| `pr` | プルリクエストを作成 |
+| `review` | プルリクエストをレビュー |
+| `merge` | プルリクエストをmainにマージ |
+| `new` | 新しいGitHubリポジトリを作成 |
