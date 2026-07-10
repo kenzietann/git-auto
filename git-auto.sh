@@ -14,8 +14,9 @@ init_cz(){
 }
 
 new_branch(){
-  read -rp "What is your new branch name? (feature/issue-x): " branch_name
-  gh issue list
+  gh issue list --state closed --limit 1
+  
+  read -rp $'This is your last closed issue\nWhat is your new branch name? (feature/issue-x): ' branch_name
 
   if [ -z "$branch_name" ]; then
     echo "Branch name cannot be empty"
