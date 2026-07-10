@@ -9,6 +9,7 @@ if "%1"=="" (
 
 for %%a in (%*) do (
     if "%%a"=="branch" call :new_branch
+    if "%%a"=="issue" call :create_issue
     if "%%a"=="push" call :push_changes
     if "%%a"=="pr" call :create_pr
     if "%%a"=="review" call :code_review
@@ -20,6 +21,8 @@ for %%a in (%*) do (
 exit /b
 
 :new_branch
+gh issue list --state closed --limit 1
+echo This is your last closed issue
 set /p branch_name="What is your new branch name? (feature/issue-x): "
 if "!branch_name!"=="" (
     echo Branch name cannot be empty
@@ -28,6 +31,16 @@ if "!branch_name!"=="" (
 git checkout -b !branch_name!
 echo Successfully created branch and checked out!
 echo Your new branch: !branch_name!
+exit /b
+
+:create_issue
+set /p issue_name="What is your new issue name?: "
+set /p description="Enter your issue description: "
+if "!issue_name!"=="" (
+    echo Issue title cannot be empty
+    exit /b 1
+)
+gh issue create --title "!issue_name!" --body "!description!"
 exit /b
 
 :push_changes
@@ -53,7 +66,15 @@ if "!pr_title!"=="" (
     echo Pull Request title cannot be empty
     exit /b 1
 )
-gh pr create --title "!pr_title!" --body "!description!"
+set /p issue_close="Do you want to close any issues? (Y/n): "
+if "!issue_close!"=="" set issue_close=Y
+if /i "!issue_close!"=="Y" (
+    gh issue list
+    set /p issue_number="Enter the issue number: "
+    gh pr create --title "!pr_title!" --body "!description! Closes #!issue_number!"
+) else (
+    gh pr create --title "!pr_title!" --body "!description!"
+)
 exit /b
 
 :merge_pr
@@ -144,6 +165,7 @@ echo Usage: git-auto.cmd ^<command^> [command2] [command3] ...
 echo.
 echo Commands:
 echo   branch  - Create a new GitHub branch
+echo   issue   - Create an issue
 echo   push    - Stage, commit and push to repository
 echo   pr      - Create a Pull Request
 echo   review  - Review a Pull Request
@@ -155,6 +177,7 @@ echo   -h, help  - Show this help message
 echo.
 echo Examples:
 echo   git-auto.cmd branch
+echo   git-auto.cmd issue
 echo   git-auto.cmd push
 echo   git-auto.cmd pr review merge
 echo   git-auto.cmd branch push pr
