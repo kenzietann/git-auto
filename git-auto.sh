@@ -25,6 +25,18 @@ new_branch(){
   echo -e "Successfully created branch and checked out!\nYour new branch: $branch_name"
 }
 
+issue(){
+  read -rp "What is your new issue name?: " issue_name
+  read -rp "Enter your issue description: " description
+
+  if [ -z "$issue_name" ]; then
+    echo "Issue title cannot be empty"
+    exit 1
+  fi
+
+  gh issue create --title "$issue_name" --body "$description" 
+}
+
 push(){
   init_cz
 
@@ -140,6 +152,7 @@ Usage: gitauto <command> [command2] [command3] ...
 
 Commands:
   branch  - Create a new GitHub branch
+  issue   - Create an issue
   push    - Stage, commit and push to repository
   pr      - Create a Pull Request
   review  - Review a Pull Request
@@ -160,6 +173,7 @@ Examples:
 for arg in "$@"; do
   case $arg in
     branch) new_branch ;;
+    issue) issue;;
     push) push ;;
     pr) create_pr ;;
     review) code_review ;;
