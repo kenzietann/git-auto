@@ -15,6 +15,7 @@ init_cz(){
 
 new_branch(){
   read -rp "What is your new branch name? (feature/issue-x): " branch_name
+  gh issue list
 
   if [ -z "$branch_name" ]; then
     echo "Branch name cannot be empty"
@@ -61,12 +62,22 @@ create_pr(){
   read -rp "Enter your Pull Request title: " pr_title
   read -rp "Enter your description of changes for this PR: " description
 
+  read -rp "Do you want to close any issues? (Y/n): " issue_close
+
+
   if [ -z "$pr_title" ]; then
     echo "Pull Request title cannot be empty"
     exit 1
   fi
 
-  gh pr create --title "${pr_title}" --body "${description}"
+  if [[ -z "$issue_close" || "$issue_close" == "Y" || "$issue_close" == "y" ]]; then
+    gh issue list
+    read -rp "Enter the issue number: " issue_number
+    gh pr create --title "${pr_title}" --body "${description} Closes #${issue_number}"
+  else
+    gh pr create --title "${pr_title}" --body "${description}"
+  fi
+ 
 }
 
 merge_pr(){
